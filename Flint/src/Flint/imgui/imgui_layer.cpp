@@ -3,6 +3,8 @@
 
 #include "imgui.h"
 #define GLFW_INCLUDE_NONE
+//#include <X11/X.h>
+
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
 
@@ -42,9 +44,11 @@ namespace Flint {
         Application& app = Application::Get();
         io.DisplaySize = ImVec2((float)app.GetWindow().GetWidth(), (float)app.GetWindow().GetHeight());
 
+        /*
         float time = (float)glfwGetTime();
         io.DeltaTime = m_Time > 0.0f ? (time - m_Time) : (1.0f / 60.0f);
         m_Time = time;
+        */
 
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
@@ -58,5 +62,91 @@ namespace Flint {
     }
 
     void ImGuiLayer::OnEvent(Event& event) {
+        if (m_BlockEvents) {
+            ImGuiIO& io = ImGui::GetIO();
+
+            event.m_handled |= io.WantCaptureMouse & event.IsInCategory(EventCategoryMouse);
+            event.m_handled |= io.WantCaptureKeyboard & event.IsInCategory(EventCategoryKeyboard);
+        }
+
+        /*
+        EventDispatcher dispatcher(event);
+        dispatcher.Dispatch<MouseButtonPressedEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseButtonPressedEvent));
+        dispatcher.Dispatch<MouseButtonReleasedEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseButtonReleasedEvent));
+        dispatcher.Dispatch<MouseMovedEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseMovedEvent));
+        dispatcher.Dispatch<MouseScrolledEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseScrolledEvent));
+        dispatcher.Dispatch<KeyPressedEvent>(BIND_EVENT_FN(ImGuiLayer::OnKeyPressedEvent));
+        dispatcher.Dispatch<KeyReleasedEvent>(BIND_EVENT_FN(ImGuiLayer::OnKeyReleasedEvent));
+        dispatcher.Dispatch<KeyTypedEvent>(BIND_EVENT_FN(ImGuiLayer::OnKeyTypedEvent));
+        dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(ImGuiLayer::OnWindowResizeEvent));
+        */
     }
+
+    /*
+    bool ImGuiLayer::OnMouseButtonPressedEvent(MouseButtonPressedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddMouseButtonEvent(event.GetMouseButton(), true);
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnMouseButtonReleasedEvent(MouseButtonReleasedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddMouseButtonEvent(event.GetMouseButton(), false);
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnMouseMovedEvent(MouseMovedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddMousePosEvent(event.GetX(), event.GetY());
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnMouseScrolledEvent(MouseScrolledEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddMouseWheelEvent(event.GetXOffset(), event.GetYOffset());
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnKeyPressedEvent(KeyPressedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddKeyEvent(static_cast<ImGuiKey>(event.GetKeyCode()), true);
+
+        io.AddKeyEvent(ImGuiMod_Ctrl, io.KeysData[ImGuiKey_LeftCtrl].Down || io.KeysData[ImGuiKey_RightCtrl].Down);
+        io.AddKeyEvent(ImGuiMod_Shift, io.KeysData[ImGuiKey_LeftShift].Down || io.KeysData[ImGuiKey_RightShift].Down);
+        io.AddKeyEvent(ImGuiMod_Alt, io.KeysData[ImGuiKey_LeftAlt].Down || io.KeysData[ImGuiKey_RightAlt].Down);
+        io.AddKeyEvent(ImGuiMod_Super, io.KeysData[ImGuiKey_LeftSuper].Down || io.KeysData[ImGuiKey_RightSuper].Down);
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnKeyReleasedEvent(KeyReleasedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+        io.AddKeyEvent(static_cast<ImGuiKey>(event.GetKeyCode()), false);
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnKeyTypedEvent(KeyTypedEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+
+        int keycode = event.GetKeyCode();
+        if (keycode > 0 && keycode < 0x10000)
+            io.AddInputCharacter((unsigned short)keycode);
+
+        return false;
+    }
+
+    bool ImGuiLayer::OnWindowResizeEvent(WindowResizeEvent& event) {
+        ImGuiIO& io = ImGui::GetIO();
+
+        io.DisplaySize = ImVec2((float)event.GetWidth(), (float)event.GetHeight());
+        io.DisplayFramebufferScale = ImVec2(1.0f, 1.0f);
+
+        return false;
+    }
+    */
 }

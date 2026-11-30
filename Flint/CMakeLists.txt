@@ -31,7 +31,10 @@ add_library(Flint SHARED ${FLINT_SOURCES}
         src/Flint/layer_stack.cpp
         src/Flint/layer_stack.h
         src/Flint/imgui/imgui_layer.h
-        src/Flint/imgui/imgui_layer.cpp)
+        src/Flint/imgui/imgui_layer.cpp
+        src/Flint/input.h
+        src/Platform/Linux/LinuxInput.h
+        src/Platform/Linux/LinuxInput.cpp)
 
 target_include_directories(Flint PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/src

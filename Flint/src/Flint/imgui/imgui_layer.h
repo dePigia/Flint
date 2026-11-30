@@ -15,17 +15,22 @@ namespace Flint {
         bool OnMouseScrolledEvent(MouseScrolledEvent& e);
         bool OnKeyPressedEvent(KeyPressedEvent& e);
         bool OnKeyReleasedEvent(KeyReleasedEvent& e);
-        bool OnKeyTypedEvent(KeyPressedEvent& e);
+        bool OnKeyTypedEvent(KeyTypedEvent& e);
         bool OnWindowResizeEvent(WindowResizeEvent& e);
 
+    private:
+        float m_BlockEvents;
         float m_Time = 0.0f;
+
     public:
         ImGuiLayer();
         ~ImGuiLayer() = default;
 
-        void OnAttach() override;
-        void OnDetach() override;
-        void OnUpdate() override;
-        void OnEvent(Event& event) override;
+        virtual void OnAttach() override;
+        virtual void OnDetach() override;
+        virtual void OnUpdate() override;
+        virtual void OnEvent(Event& event) override;
+
+        void BlockEvents(bool block) { m_BlockEvents = block; }
     };
 }
