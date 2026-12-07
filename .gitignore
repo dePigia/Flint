@@ -29,6 +29,7 @@ CMakeUserPresets.json
 *.dSYM/
 
 .idea/
+bin/
 
 *.tmp
 *.bak
