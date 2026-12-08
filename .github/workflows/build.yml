@@ -28,7 +28,7 @@ jobs:
             build-essential \
             cmake \
             libgl1-mesa-dev\
-            xorg-dev
+            xorg-dev \
             libwayland-dev \
             wayland-protocols \
             libxkbcommon-dev \
