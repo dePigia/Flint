@@ -19,6 +19,7 @@ jobs:
         uses: actions/checkout@v4
         with:
           submodules: recursive
+          fetch-depth: 0
 
       - name: Install dependencies
         run: |
@@ -26,45 +27,11 @@ jobs:
           sudo apt-get install -y \
             build-essential \
             cmake \
-            ninja-build \
             libgl1-mesa-dev\
-            libxrandr-dev \
-            libxinerama-dev \
-            libxcursor-dev \
-            libxi-dev \
-            libxkbcommon-dev \
-            libwayland-dev \
-            wayland-protocols
-
-      - name: Generate ImGui CMakeLists.txt
-        run: |
-          cat << 'EOF' > Flint/vendor/imgui/CMakeLists.txt
-          cmake_minimum_required(VERSION 3.20)
-          project(imgui)
-
-          add_library(imgui STATIC
-              imgui.cpp
-              imgui_demo.cpp
-              imgui_draw.cpp
-              imgui_tables.cpp
-              imgui_widgets.cpp
-              backends/imgui_impl_glfw.cpp
-              backends/imgui_impl_opengl3.cpp
-          )
-
-          target_include_directories(imgui PUBLIC
-              .
-              backends
-              ../glfw/include
-              ../glad/include
-          )
-
-          set_target_properties(imgui PROPERTIES POSITION_INDEPENDENT_CODE ON)
-          target_compile_options(imgui PRIVATE -fPIC)
-          EOF
+            xorg-dev
 
       - name: Configure CMake
-        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug
+        run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
 
       - name: Build project
-        run: cmake --build build --target Sandbox -j
+        run: cmake --build build --parallel 2
