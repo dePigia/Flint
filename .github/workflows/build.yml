@@ -29,6 +29,11 @@ jobs:
             cmake \
             libgl1-mesa-dev\
             xorg-dev
+            libwayland-dev \
+            wayland-protocols \
+            libxkbcommon-dev \
+            extra-cmake-modules \
+            pkg-config
 
       - name: Configure CMake
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
