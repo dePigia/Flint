@@ -1,8 +1,13 @@
 #pragma once
 
 #include "Flint/application.h"
-#include "Flint/log.h"
 #include "Flint/layer.h"
+#include "Flint/log.h"
+
+// Input
+#include "Flint/input.h"
+#include "Flint/key_codes.h"
+#include "Flint/mouse_button_codes.h"
 
 // Events
 #include "Flint/events/event.h"

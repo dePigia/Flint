@@ -1,0 +1,16 @@
+#pragma once
+
+
+// From glfw3.h
+#define FLINT_MOUSE_BUTTON_1         0
+#define FLINT_MOUSE_BUTTON_2         1
+#define FLINT_MOUSE_BUTTON_3         2
+#define FLINT_MOUSE_BUTTON_4         3
+#define FLINT_MOUSE_BUTTON_5         4
+#define FLINT_MOUSE_BUTTON_6         5
+#define FLINT_MOUSE_BUTTON_7         6
+#define FLINT_MOUSE_BUTTON_8         7
+#define FLINT_MOUSE_BUTTON_LAST      FLINT_MOUSE_BUTTON_8
+#define FLINT_MOUSE_BUTTON_LEFT      FLINT_MOUSE_BUTTON_1
+#define FLINT_MOUSE_BUTTON_RIGHT     FLINT_MOUSE_BUTTON_2
+#define FLINT_MOUSE_BUTTON_MIDDLE    FLINT_MOUSE_BUTTON_3

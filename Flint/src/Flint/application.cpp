@@ -51,9 +51,6 @@ namespace Flint {
                 layer->OnUpdate();
             }
 
-            auto[x, y] = Input::getMousePosition();
-            FLINT_CORE_TRACE("{0}, {1}", x, y);
-
             m_Window->OnUpdate();
         }
     }

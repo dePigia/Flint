@@ -9,11 +9,21 @@ public:
     }
 
     void OnUpdate() {
-        FLINT_CORE_INFO("ExampleLayer::Update");
+        if (Flint::Input::isKeyPressed(FLINT_KEY_TAB)) {
+            FLINT_TRACE("Tab (pool)");
+        }
     }
 
     void OnEvent(Flint::Event& event) override {
-        FLINT_TRACE("{0}", event);
+        if (event.GetEventType() == Flint::EventType::KeyPressed) {
+            Flint::KeyPressedEvent& e = (Flint::KeyPressedEvent&)event;
+
+            if (e.GetKeyCode() == FLINT_KEY_TAB) {
+                FLINT_TRACE("Tab (event)");
+            }
+
+            FLINT_TRACE("{0}", (char)e.GetKeyCode());
+        }
     }
 };
 
@@ -21,6 +31,7 @@ public:
 class SandBox: public Flint::Application {
 public:
     SandBox() {
+        PushLayer(new ExampleLayer());
         PushLayer(new Flint::ImGuiLayer());
     }
 
