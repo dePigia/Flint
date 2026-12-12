@@ -3,6 +3,7 @@
 #include "log.h"
 #include <GLFW/glfw3.h>
 #include "input.h"
+#include "glm/glm.hpp"
 
 
 namespace Flint {

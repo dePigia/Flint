@@ -44,6 +44,7 @@ target_include_directories(Flint PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/vendor/glfw/include
         ${CMAKE_CURRENT_SOURCE_DIR}/vendor/imgui
         ${CMAKE_CURRENT_SOURCE_DIR}/vendor/imgui/backends
+        ${CMAKE_CURRENT_SOURCE_DIR}/vendor/glm
 )
 
 target_precompile_headers(Flint PRIVATE
@@ -57,6 +58,7 @@ target_link_libraries(Flint PRIVATE
     glad
     imgui
     OpenGL::GL
+    glm
 )
 
 target_compile_definitions(Flint PRIVATE

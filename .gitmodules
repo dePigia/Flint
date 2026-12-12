@@ -7,3 +7,6 @@
 [submodule "Flint/vendor/imgui"]
 	path = Flint/vendor/imgui
 	url = https://github.com/dePigia/imgui.git
+[submodule "Flint/vendor/glm"]
+	path = Flint/vendor/glm
+	url = https://github.com/g-truc/glm.git
