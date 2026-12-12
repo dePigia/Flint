@@ -33,7 +33,8 @@ jobs:
             wayland-protocols \
             libxkbcommon-dev \
             extra-cmake-modules \
-            pkg-config
+            pkg-config \
+            glm
 
       - name: Configure CMake
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
