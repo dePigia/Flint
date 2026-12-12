@@ -58,7 +58,6 @@ target_link_libraries(Flint PRIVATE
     glad
     imgui
     OpenGL::GL
-    glm
 )
 
 target_compile_definitions(Flint PRIVATE

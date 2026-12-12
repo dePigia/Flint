@@ -34,7 +34,6 @@ jobs:
             libxkbcommon-dev \
             extra-cmake-modules \
             pkg-config \
-            libglm-dev
 
       - name: Configure CMake
         run: cmake -S . -B build -DCMAKE_BUILD_TYPE=Debug
