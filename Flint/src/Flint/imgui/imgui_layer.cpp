@@ -3,7 +3,6 @@
 
 #include "imgui.h"
 #define GLFW_INCLUDE_NONE
-//#include <X11/X.h>
 
 #include "backends/imgui_impl_glfw.h"
 #include "backends/imgui_impl_opengl3.h"
@@ -24,7 +23,22 @@ namespace Flint {
         ImGuiIO& io = ImGui::GetIO(); (void)io;
         io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard;
 
+#ifdef ImGuiConfigFlags_DockingEnable
+        io.ConfigFlags |= ImGuiConfigFlags_DockingEnable;
+#endif
+#ifdef ImGuiConfigFlags_ViewportsEnable
+        io.ConfigFlags |= ImGuiConfigFlags_ViewportsEnable;
+#endif
+
         ImGui::StyleColorsDark();
+
+#ifdef ImGuiConfigFlags_ViewportsEnable
+        ImGuiStyle& style = ImGui::GetStyle();
+        if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
+            style.WindowRounding = 0.0f;
+            style.Colors[ImGuiCol_WindowBg].w = 1.0f;
+        }
+#endif
 
         Application& app = Application::Get();
         GLFWwindow* window = static_cast<GLFWwindow*>(app.GetWindow().GetNativeWindow());
@@ -39,16 +53,48 @@ namespace Flint {
         ImGui::DestroyContext();
     }
 
+    void ImGuiLayer::Begin() {
+        ImGui_ImplOpenGL3_NewFrame();
+        ImGui_ImplGlfw_NewFrame();
+        ImGui::NewFrame();
+    }
+
+    void ImGuiLayer::End() {
+        ImGuiIO& io = ImGui::GetIO();
+        Application& app = Application::Get();
+        io.DisplaySize = ImVec2((float)app.GetWindow().GetWidth(), (float)app.GetWindow().GetHeight());
+
+        ImGui::Render();
+        ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
+
+#ifdef ImGuiConfigFlags_ViewportsEnable
+        if (io.ConfigFlags & ImGuiConfigFlags_ViewportsEnable) {
+            GLFWwindow* backup_current_context = glfwGetCurrentContext();
+
+            ImGui::UpdatePlatformWindows();
+            ImGui::RenderPlatformWindowsDefault();
+
+            glfwMakeContextCurrent(backup_current_context);
+        }
+#endif
+    }
+
+    void ImGuiLayer::OnImGuiRender() {
+        static bool show = true;
+        ImGui::ShowDemoWindow(&show);
+    }
+
+    /*
     void ImGuiLayer::OnUpdate() {
         ImGuiIO& io = ImGui::GetIO();
         Application& app = Application::Get();
         io.DisplaySize = ImVec2((float)app.GetWindow().GetWidth(), (float)app.GetWindow().GetHeight());
 
-        /*
+
         float time = (float)glfwGetTime();
         io.DeltaTime = m_Time > 0.0f ? (time - m_Time) : (1.0f / 60.0f);
         m_Time = time;
-        */
+
 
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
@@ -69,7 +115,7 @@ namespace Flint {
             event.m_handled |= io.WantCaptureKeyboard & event.IsInCategory(EventCategoryKeyboard);
         }
 
-        /*
+
         EventDispatcher dispatcher(event);
         dispatcher.Dispatch<MouseButtonPressedEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseButtonPressedEvent));
         dispatcher.Dispatch<MouseButtonReleasedEvent>(BIND_EVENT_FN(ImGuiLayer::OnMouseButtonReleasedEvent));
@@ -79,10 +125,9 @@ namespace Flint {
         dispatcher.Dispatch<KeyReleasedEvent>(BIND_EVENT_FN(ImGuiLayer::OnKeyReleasedEvent));
         dispatcher.Dispatch<KeyTypedEvent>(BIND_EVENT_FN(ImGuiLayer::OnKeyTypedEvent));
         dispatcher.Dispatch<WindowResizeEvent>(BIND_EVENT_FN(ImGuiLayer::OnWindowResizeEvent));
-        */
+
     }
 
-    /*
     bool ImGuiLayer::OnMouseButtonPressedEvent(MouseButtonPressedEvent& event) {
         ImGuiIO& io = ImGui::GetIO();
         io.AddMouseButtonEvent(event.GetMouseButton(), true);
