@@ -20,7 +20,6 @@ namespace Flint {
             return s_instance -> isKeyPressedImpl(keycode);
         }
 
-
         inline static bool isMouseButtonPressed(int button) {
             return s_instance -> isMouseButtonPressedImpl(button);
         }

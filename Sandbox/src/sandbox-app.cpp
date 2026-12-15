@@ -5,7 +5,6 @@ class ExampleLayer : public Flint::Layer {
 public:
     ExampleLayer()
         : Layer("ExampleLayer") {
-
     }
 
     void OnUpdate() {
