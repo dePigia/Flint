@@ -5,6 +5,7 @@
 #include "window.h"
 #include "events/application_event.h"
 #include "Flint/events/event.h"
+#include "imgui/imgui_layer.h"
 
 
 namespace Flint {
@@ -13,6 +14,7 @@ namespace Flint {
         bool OnWindowClose(WindowCloseEvent& e);
 
         std::unique_ptr<Window> m_Window;
+        ImGuiLayer* m_ImGuiLayer;
         bool m_Running = true;
         LayerStack m_LayerStack;
 
