@@ -5,7 +5,6 @@ class ExampleLayer : public Flint::Layer {
 public:
     ExampleLayer()
         : Layer("ExampleLayer") {
-
     }
 
     void OnUpdate() {
@@ -32,7 +31,6 @@ class SandBox: public Flint::Application {
 public:
     SandBox() {
         PushLayer(new ExampleLayer());
-        PushLayer(new Flint::ImGuiLayer());
     }
 
     ~SandBox() {

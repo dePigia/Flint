@@ -36,7 +36,8 @@ add_library(Flint SHARED ${FLINT_SOURCES}
         src/Platform/Linux/LinuxInput.h
         src/Platform/Linux/LinuxInput.cpp
         src/Flint/key_codes.h
-        src/Flint/mouse_button_codes.h)
+        src/Flint/mouse_button_codes.h
+)
 
 target_include_directories(Flint PUBLIC
         ${CMAKE_CURRENT_SOURCE_DIR}/src

@@ -23,6 +23,7 @@ namespace Flint {
         };
 
         WindowData m_Data;
+
     public:
         LinuxWindow(const WindowProps& props = WindowProps());
         virtual ~LinuxWindow();
