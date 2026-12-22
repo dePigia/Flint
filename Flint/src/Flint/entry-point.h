@@ -3,6 +3,7 @@
 #include "application.h"
 #include "log.h"
 
+
 extern Flint::Application* Flint::CreateApplication();
 
 int main(int argc, char** argv) {
